@@ -1,5 +1,16 @@
 function handler(event) {
   var request = event.request;
+  var host = request.headers.host.value.replace(/^www\./, "");
+
+  if (host === "jxcapital.fi") {
+    return {
+      statusCode: 301,
+      statusDescription: "Moved Permanently",
+      headers: {
+        location: { value: "https://jxcapital.com" },
+      },
+    };
+  }
 
   if (request.headers.host.value.startsWith("www.")) {
     return {
